@@ -90,6 +90,8 @@ export class MemStorage implements IStorage {
     const appointment: Appointment = {
       ...insertAppointment,
       id,
+      customerEmail: insertAppointment.customerEmail || null,
+      specialRequests: insertAppointment.specialRequests || null,
       createdAt: new Date(),
     };
     this.appointments.set(id, appointment);
