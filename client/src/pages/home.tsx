@@ -28,9 +28,9 @@ export default function Home() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Hero Section */}
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-barbershop-gray mb-4">Book Your Perfect Cut</h2>
+          <h2 className="text-4xl font-bold text-barbershop-gray mb-4">Agende Seu Corte Perfeito</h2>
           <p className="text-xl text-barbershop-gray-light max-w-2xl mx-auto">
-            Select your preferred date and time to book an appointment with our professional barbers
+            Selecione sua data e horário preferidos para agendar com nossos barbeiros profissionais
           </p>
         </div>
 

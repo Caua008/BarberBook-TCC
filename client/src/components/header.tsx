@@ -12,26 +12,26 @@ export default function Header() {
             </div>
             <div>
               <h1 className="text-xl font-bold text-barbershop-gray">Elite Cuts</h1>
-              <p className="text-sm text-barbershop-gray-light">Professional Barbershop</p>
+              <p className="text-sm text-barbershop-gray-light">Barbearia Profissional</p>
             </div>
           </div>
           
           <nav className="hidden md:flex items-center space-x-6">
             <a href="#" className="text-barbershop-gray hover:text-barbershop-blue transition-colors" data-testid="link-services">
-              Services
+              Serviços
             </a>
             <a href="#" className="text-barbershop-gray hover:text-barbershop-blue transition-colors" data-testid="link-about">
-              About
+              Sobre
             </a>
             <a href="#" className="text-barbershop-gray hover:text-barbershop-blue transition-colors" data-testid="link-contact">
-              Contact
+              Contato
             </a>
             <Button 
               className="bg-barbershop-blue text-white hover:bg-blue-700 transition-colors"
               data-testid="button-login"
             >
               <User className="mr-2 h-4 w-4" />
-              Login
+              Entrar
             </Button>
           </nav>
           

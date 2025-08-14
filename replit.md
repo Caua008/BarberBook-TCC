@@ -5,6 +5,7 @@ This is a barbershop appointment booking system built as a full-stack web applic
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
+Language: Portuguese Brazilian (pt-BR) - Complete interface translation implemented.
 
 # System Architecture
 
@@ -42,12 +43,13 @@ Preferred communication style: Simple, everyday language.
 - `POST /api/appointments` - Create new appointment booking
 
 ## Key Features
-- **Calendar Interface**: Custom calendar component for date selection
-- **Time Slot Management**: Real-time availability checking with 30-minute intervals
+- **Calendar Interface**: Custom calendar component for date selection with Portuguese locale
+- **Time Slot Management**: Real-time availability checking with 30-minute intervals using 24-hour format
 - **Service Selection**: Radio group interface for choosing barbershop services
-- **Form Validation**: Client and server-side validation with error handling
+- **Form Validation**: Client and server-side validation with error handling in Portuguese
 - **Booking Confirmation**: Modal confirmation with calendar integration
 - **Responsive Design**: Mobile-first design with Tailwind responsive utilities
+- **Internationalization**: Complete Portuguese Brazilian translation with date-fns locale support
 
 # External Dependencies
 

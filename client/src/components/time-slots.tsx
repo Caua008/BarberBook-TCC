@@ -24,7 +24,7 @@ export default function TimeSlots({ selectedDate, selectedTime, onTimeSelect }: 
       <div className="bg-white rounded-xl shadow-lg p-6">
         <div className="flex items-center justify-center py-8">
           <Loader2 className="h-6 w-6 animate-spin text-barbershop-blue" />
-          <span className="ml-2 text-barbershop-gray">Loading available times...</span>
+          <span className="ml-2 text-barbershop-gray">Carregando horários disponíveis...</span>
         </div>
       </div>
     );
@@ -33,9 +33,9 @@ export default function TimeSlots({ selectedDate, selectedTime, onTimeSelect }: 
   if (!availableSlots || availableSlots.length === 0) {
     return (
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-2xl font-semibold text-barbershop-gray mb-6">Available Times</h3>
+        <h3 className="text-2xl font-semibold text-barbershop-gray mb-6">Horários Disponíveis</h3>
         <div className="text-center py-8 text-barbershop-gray-light">
-          No available time slots for this date. Please select another date.
+          Não há horários disponíveis para esta data. Por favor, selecione outra data.
         </div>
       </div>
     );
@@ -88,11 +88,11 @@ export default function TimeSlots({ selectedDate, selectedTime, onTimeSelect }: 
 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6">
-      <h3 className="text-2xl font-semibold text-barbershop-gray mb-6">Available Times</h3>
+      <h3 className="text-2xl font-semibold text-barbershop-gray mb-6">Horários Disponíveis</h3>
       
-      <TimeSlotGroup title="Morning" slots={morningSlots} />
-      <TimeSlotGroup title="Afternoon" slots={afternoonSlots} />
-      <TimeSlotGroup title="Evening" slots={eveningSlots} />
+      <TimeSlotGroup title="Manhã" slots={morningSlots} />
+      <TimeSlotGroup title="Tarde" slots={afternoonSlots} />
+      <TimeSlotGroup title="Noite" slots={eveningSlots} />
     </div>
   );
 }

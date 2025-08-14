@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { format } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -44,8 +45,8 @@ export default function BookingSidebar({
     },
     onSuccess: (booking) => {
       toast({
-        title: "Booking Confirmed!",
-        description: "Your appointment has been successfully booked.",
+        title: "Agendamento Confirmado!",
+        description: "Seu horário foi agendado com sucesso.",
       });
       
       // Invalidate available slots cache
@@ -65,8 +66,8 @@ export default function BookingSidebar({
     },
     onError: (error: any) => {
       toast({
-        title: "Booking Failed",
-        description: error.message || "Something went wrong. Please try again.",
+        title: "Falha no Agendamento",
+        description: error.message || "Algo deu errado. Tente novamente.",
         variant: "destructive",
       });
     },
@@ -77,8 +78,8 @@ export default function BookingSidebar({
   const handleBooking = () => {
     if (!selectedDate || !selectedTime || !selectedServiceId || !customerName.trim() || !customerPhone.trim()) {
       toast({
-        title: "Missing Information",
-        description: "Please fill in all required fields and select a date, time, and service.",
+        title: "Informações Obrigatórias",
+        description: "Preencha todos os campos obrigatórios e selecione data, horário e serviço.",
         variant: "destructive",
       });
       return;
@@ -99,40 +100,38 @@ export default function BookingSidebar({
 
   const formatTimeDisplay = (time: string): string => {
     const [hours, minutes] = time.split(':').map(Number);
-    const period = hours >= 12 ? 'PM' : 'AM';
-    const displayHours = hours > 12 ? hours - 12 : hours === 0 ? 12 : hours;
-    return `${displayHours}:${minutes.toString().padStart(2, '0')} ${period}`;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
   };
 
   return (
     <div className="space-y-6">
       {/* Booking Summary */}
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Booking Summary</h3>
+        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Resumo do Agendamento</h3>
         
         <div className="space-y-4">
           <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-barbershop-gray-light">Date</span>
+            <span className="text-barbershop-gray-light">Data</span>
             <span className="font-medium text-barbershop-gray" data-testid="text-selected-date-summary">
-              {selectedDate ? format(selectedDate, 'MMM d, yyyy') : 'Not selected'}
+              {selectedDate ? format(selectedDate, 'd \'de\' MMM \'de\' yyyy', { locale: ptBR }) : 'Não selecionado'}
             </span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-barbershop-gray-light">Time</span>
+            <span className="text-barbershop-gray-light">Horário</span>
             <span className="font-medium text-barbershop-gray" data-testid="text-selected-time-summary">
-              {selectedTime ? formatTimeDisplay(selectedTime) : 'Not selected'}
+              {selectedTime ? formatTimeDisplay(selectedTime) : 'Não selecionado'}
             </span>
           </div>
           <div className="flex justify-between items-center py-2 border-b border-gray-100">
-            <span className="text-barbershop-gray-light">Service</span>
+            <span className="text-barbershop-gray-light">Serviço</span>
             <span className="font-medium text-barbershop-gray" data-testid="text-selected-service-summary">
-              {selectedService ? selectedService.name : 'Not selected'}
+              {selectedService ? selectedService.name : 'Não selecionado'}
             </span>
           </div>
           <div className="flex justify-between items-center py-2">
-            <span className="text-barbershop-gray-light">Duration</span>
+            <span className="text-barbershop-gray-light">Duração</span>
             <span className="font-medium text-barbershop-gray">
-              {selectedService ? `${selectedService.duration} mins` : '-'}
+              {selectedService ? `${selectedService.duration} min` : '-'}
             </span>
           </div>
         </div>
@@ -140,7 +139,7 @@ export default function BookingSidebar({
 
       {/* Service Selection */}
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Select Service</h3>
+        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Selecionar Serviço</h3>
         
         {servicesLoading ? (
           <div className="flex items-center justify-center py-4">
@@ -175,19 +174,19 @@ export default function BookingSidebar({
 
       {/* Customer Information Form */}
       <div className="bg-white rounded-xl shadow-lg p-6">
-        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Your Information</h3>
+        <h3 className="text-xl font-semibold text-barbershop-gray mb-4">Suas Informações</h3>
         
         <div className="space-y-4">
           <div>
             <Label htmlFor="customerName" className="text-sm font-medium text-barbershop-gray">
-              Full Name *
+              Nome Completo *
             </Label>
             <Input
               id="customerName"
               type="text"
               value={customerName}
               onChange={(e) => setCustomerName(e.target.value)}
-              placeholder="Enter your full name"
+              placeholder="Digite seu nome completo"
               className="mt-2"
               data-testid="input-customer-name"
               required
@@ -196,14 +195,14 @@ export default function BookingSidebar({
           
           <div>
             <Label htmlFor="customerPhone" className="text-sm font-medium text-barbershop-gray">
-              Phone Number *
+              Telefone *
             </Label>
             <Input
               id="customerPhone"
               type="tel"
               value={customerPhone}
               onChange={(e) => setCustomerPhone(e.target.value)}
-              placeholder="(555) 123-4567"
+              placeholder="(11) 99999-9999"
               className="mt-2"
               data-testid="input-customer-phone"
               required
@@ -212,14 +211,14 @@ export default function BookingSidebar({
           
           <div>
             <Label htmlFor="customerEmail" className="text-sm font-medium text-barbershop-gray">
-              Email (Optional)
+              Email (Opcional)
             </Label>
             <Input
               id="customerEmail"
               type="email"
               value={customerEmail}
               onChange={(e) => setCustomerEmail(e.target.value)}
-              placeholder="your@email.com"
+              placeholder="seu@email.com"
               className="mt-2"
               data-testid="input-customer-email"
             />
@@ -227,13 +226,13 @@ export default function BookingSidebar({
           
           <div>
             <Label htmlFor="specialRequests" className="text-sm font-medium text-barbershop-gray">
-              Special Requests
+              Observações Especiais
             </Label>
             <Textarea
               id="specialRequests"
               value={specialRequests}
               onChange={(e) => setSpecialRequests(e.target.value)}
-              placeholder="Any special requests or notes..."
+              placeholder="Alguma observação ou pedido especial..."
               rows={3}
               className="mt-2"
               data-testid="textarea-special-requests"
@@ -252,18 +251,18 @@ export default function BookingSidebar({
         {bookingMutation.isPending ? (
           <>
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-            Processing...
+            Processando...
           </>
         ) : (
           <>
             <CalendarCheck className="mr-2 h-4 w-4" />
-            Confirm Booking - {selectedService ? `$${(selectedService.price / 100).toFixed(2)}` : '$0.00'}
+            Confirmar Agendamento - {selectedService ? `R$ ${(selectedService.price / 100).toFixed(2).replace('.', ',')}` : 'R$ 0,00'}
           </>
         )}
       </Button>
 
       <p className="text-sm text-barbershop-gray-light text-center">
-        You'll receive a confirmation via SMS and email
+        Você receberá uma confirmação por SMS e email
       </p>
     </div>
   );

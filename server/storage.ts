@@ -30,21 +30,21 @@ export class MemStorage implements IStorage {
   private async initializeDefaultServices() {
     const defaultServices: InsertService[] = [
       {
-        name: "Classic Cut",
-        description: "Traditional haircut with styling",
-        price: 2500, // $25.00
+        name: "Corte Clássico",
+        description: "Corte tradicional com finalização",
+        price: 2500, // R$ 25,00
         duration: 30,
       },
       {
-        name: "Deluxe Cut & Shave",
-        description: "Cut, hot towel shave & beard trim",
-        price: 4500, // $45.00
+        name: "Corte Completo + Barba",
+        description: "Corte, barba com toalha quente e aparar",
+        price: 4500, // R$ 45,00
         duration: 60,
       },
       {
-        name: "Beard Trim",
-        description: "Professional beard grooming",
-        price: 1500, // $15.00
+        name: "Aparar Barba",
+        description: "Cuidado profissional da barba",
+        price: 1500, // R$ 15,00
         duration: 20,
       },
     ];

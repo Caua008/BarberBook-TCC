@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, isSameMonth, isToday, isBefore, startOfToday } from "date-fns";
+import { ptBR } from "date-fns/locale";
 
 interface CalendarProps {
   selectedDate: Date | undefined;
@@ -43,7 +44,7 @@ export default function Calendar({ selectedDate, onDateSelect }: CalendarProps) 
   return (
     <div className="bg-white rounded-xl shadow-lg p-6">
       <div className="flex items-center justify-between mb-6">
-        <h3 className="text-2xl font-semibold text-barbershop-gray">Select Date</h3>
+        <h3 className="text-2xl font-semibold text-barbershop-gray">Selecionar Data</h3>
         <div className="flex items-center space-x-4">
           <Button
             variant="ghost"
@@ -55,7 +56,7 @@ export default function Calendar({ selectedDate, onDateSelect }: CalendarProps) 
             <ChevronLeft className="text-barbershop-gray" />
           </Button>
           <span className="text-lg font-medium text-barbershop-gray min-w-[140px] text-center" data-testid="text-current-month">
-            {format(currentMonth, 'MMMM yyyy')}
+            {format(currentMonth, 'MMMM yyyy', { locale: ptBR })}
           </span>
           <Button
             variant="ghost"
@@ -72,7 +73,7 @@ export default function Calendar({ selectedDate, onDateSelect }: CalendarProps) 
       {/* Calendar Grid */}
       <div className="grid grid-cols-7 gap-1 mb-4">
         {/* Day Headers */}
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+        {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((day) => (
           <div key={day} className="text-center py-3 text-sm font-medium text-barbershop-gray-light">
             {day}
           </div>
@@ -113,7 +114,7 @@ export default function Calendar({ selectedDate, onDateSelect }: CalendarProps) 
 
       {selectedDate && (
         <div className="text-sm text-barbershop-gray-light text-center" data-testid="text-selected-date">
-          Selected: {format(selectedDate, 'MMMM d, yyyy')}
+          Selecionado: {format(selectedDate, 'd \'de\' MMMM \'de\' yyyy', { locale: ptBR })}
         </div>
       )}
     </div>
